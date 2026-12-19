@@ -1,0 +1,48 @@
+/* Обязательно для точного расчёта ширины полей и кнопок */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+.center-container {
+    display: flex;
+    justify-content: center;
+}
+
+.auth-form-content {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    width: 400px;
+    align-items: center; /* Центрирует все элементы по горизонтали */
+    gap: 6px; /* Ровные отступы вместо <br> */
+}
+
+.auth-form-content h1 {
+  margin: 0 0 8px;
+  color: #ffffff;
+  text-align: center;
+  font-size: 24px;
+}
+
+.switch-wrapper {
+  margin: 6px 0 0;
+  text-align: center;
+  font-weight: 400;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.glass-link {
+  color: aliceblue;
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 1px solid rgba(240, 248, 255, 0.35);
+  padding-bottom: 1px;
+  transition: all 0.2s ease;
+}
+
+.glass-link:hover {
+  color: #ffffff;
+  border-bottom-color: aliceblue;
+  text-shadow: 0 0 10px rgba(240, 248, 255, 0.6);
+}

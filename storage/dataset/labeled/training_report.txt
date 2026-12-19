@@ -1,0 +1,16 @@
+Добровольцев: 4. Попыток: 20. Окон: 2487.
+Проверка с исключением одного добровольца за раз.
+                      precision    recall  f1-score   support
+
+              GET_UP       0.63      0.45      0.53       330
+          GO_FORWARD       0.76      0.80      0.78       515
+         TURN_AROUND       0.64      0.83      0.72       420
+             GO_BACK       0.78      0.84      0.81       381
+TURN_BEFORE_SIT_DOWN       0.66      0.50      0.57       426
+            SIT_DOWN       0.72      0.75      0.73       415
+
+            accuracy                           0.71      2487
+           macro avg       0.70      0.70      0.69      2487
+        weighted avg       0.70      0.71      0.70      2487
+
+Модель сохранена в /mnt/data/revision/TUG_analyzer/src/analysis/models/tug.joblib

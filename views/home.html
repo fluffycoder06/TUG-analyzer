@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TUG analyzer</title>
+    
+    <link rel="stylesheet" href="/assets/css/general.css">
+    <link rel="stylesheet" href="/assets/css/home.css">
+    <link rel="stylesheet" href="/assets/css/pages.css">
+    
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="/assets/js/api.js"></script>
+    <script src="/assets/js/home.js"></script>
+</head>
+
+<body>
+    <header><a href="/" class="logo">TUG analyzer</a>
+        <nav class="nav" hidden><a href="/" class="nav-link">Главная</a>
+            <a href="/upload" class="nav-link">Добавить данные</a>
+            <a href="/settings" class="nav-link">Настройки</a>
+        </nav>
+        <button class="header-cta" id="account">Войти</button>
+    </header>
+    <main>
+        <p id="message" role="status"></p>
+        <section id="welcome" hidden class="columns">
+            <div>
+                <h1>Анализ теста TUG</h1>
+                <p>Загрузите ZIP с записями датчиков и посмотрите, на какие фазы разделилась каждая попытка.</p><button
+                    class="custom-button" onclick="location.href='/register'">Создать аккаунт</button>
+            </div>
+            <div class="backdrop panel">
+                <svg viewBox="0 0 400 180" width="100%" aria-hidden="true">
+                    <path d="M10 90 Q90 10 200 90 T390 90 M10 90 Q90 170 200 90 T390 90" fill="none" stroke="#30dbe0"
+                        stroke-width="2" />
+                </svg>
+            </div>
+        </section>
+        <section id="results" hidden>
+            <h1>Результаты TUG</h1>
+            <div class="columns results">
+                <aside class="backdrop panel">
+                    <h2>Архивы</h2>
+                    <div id="archives"></div>
+                </aside>
+                <article class="backdrop panel">
+                    <h2 id="archive-title">Выберите архив</h2>
+                    <p id="average-duration" hidden></p>
+                    <div id="attempts"></div>
+                    <div id="detail" hidden>
+                        <h3 id="attempt-title"></h3>
+                        <p id="longest-phase"></p>
+                        <h3>Фазы попытки</h3>
+                        <div id="phases"></div><label>Датчик <select id="sensor">
+                                <option value="accelerometer">Акселерометр</option>
+                                <option value="gyroscope">Гироскоп</option>
+                                <option value="orientation">Ориентация</option>
+                            </select></label><img id="plot" alt="График датчика">
+                        <h3>Статистика</h3>
+                        <div id="stats"></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section id="upload" hidden>
+            <p class="center">Один ZIP-архив с попытками одного участника.</p>
+            <div class="columns">
+                <form id="upload-form" class="backdrop panel">
+                    <div id="drop" class="drop">
+                        <h3>Перетащите ZIP-архив сюда</h3><input type="file" name="archive" accept=".zip" required>
+                    </div>
+                    <div class="center"><button class="custom-button">Запустить анализ</button></div>
+                </form>
+                <aside class="backdrop panel">
+                    <h2>Что должно быть в архиве</h2>
+                    <p>Один комплект датчиков:</p>
+                    <ul>
+                        <li>accelerometer.csv</li>
+                        <li>gyroscope.csv</li>
+                        <li>orientation.csv</li>
+                    </ul>
+                    <p>Границы попыток определяются автоматически.</p>
+                </aside>
+            </div>
+        </section>
+        <section id="settings" hidden>
+            <form id="password-form" class="backdrop panel settings">
+                <h2>Аккаунт</h2>
+                <p>Логин: <span id="login"></span></p>
+                <hr>
+                <h3>Изменить пароль</h3>
+                <input class="custom-input" type="password" name="current" placeholder="Текущий пароль" required>
+                <input class="custom-input" type="password" name="password" placeholder="Новый пароль" required>
+                <input class="custom-input" type="password" name="confirm" placeholder="Повторите новый пароль" required>
+                <div class="center">
+                    <button class="custom-button">Сохранить пароль</button>
+                </div>
+            </form>
+            <div class="center">
+                <button id="logout" class="custom-button">Выйти из аккаунта</button>
+                <button id="delete-account" class="custom-button">Удалить аккаунт</button>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

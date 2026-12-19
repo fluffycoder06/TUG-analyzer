@@ -1,0 +1,158 @@
+/* Только разметка новых страниц; стекло, кнопки и поля — из исходных CSS. */
+body {
+    color: aliceblue;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+main {
+    max-width: 1100px;
+    margin: 45px auto;
+    padding: 0 16px;
+}
+
+.columns {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+    align-items: start;
+}
+
+#welcome {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    margin-top: 100px;
+}
+
+#welcome h1 {
+    font-size: clamp(30px, 5vw, 52px);
+}
+
+.results {
+    grid-template-columns: 1fr 2.3fr;
+}
+
+.panel {
+    padding: 24px;
+    min-width: 0;
+}
+
+.center {
+    text-align: center;
+}
+
+.settings {
+    max-width: 450px;
+    margin: auto;
+}
+
+.settings .custom-input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 10px 0;
+}
+
+.drop {
+    border: 1px dashed #9bc9df;
+    border-radius: 12px;
+    padding: 30px 12px;
+    text-align: center;
+}
+
+textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 10px;
+    padding: 12px;
+    background: #ffffff15;
+    color: white;
+    border: 1px solid #ffffff50;
+}
+
+.record {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 12px;
+    background: #ffffff0d;
+}
+
+.record .custom-button {
+    width: auto;
+    margin: 0;
+}
+
+#archives button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    color: aliceblue;
+    background: transparent;
+    border: 1px solid transparent;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#archives button.active {
+    border-color: #9bc9df;
+    background: #ffffff15;
+}
+
+#plot {
+    width: 100%;
+    margin-top: 12px;
+}
+
+#message {
+    color: #fff;
+}
+
+@media(max-width:700px) {
+
+    .columns,
+    #welcome,
+    .results {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        flex-wrap: wrap;
+        border-radius: 20px;
+    }
+
+    .nav {
+        flex-wrap: wrap;
+    }
+}
+
+.archive-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+#archives .archive-open {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#archives .archive-delete {
+    width: 36px;
+    flex-shrink: 0;
+    padding: 5px;
+    text-align: center;
+    color: #ff7777;
+    font-size: 24px;
+}
+
+#archives .archive-delete:hover {
+    background: #ff555522;
+}

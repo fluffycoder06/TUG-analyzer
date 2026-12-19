@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>TUG analyzer - Авторизация</title>
+        <link rel="stylesheet" href="/assets/css/general.css">
+        <link rel="stylesheet" href="/assets/css/auth.css">
+        <link rel="stylesheet" href="/assets/css/pages.css">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+        
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script src="/assets/js/api.js"></script>
+        <script src="/assets/js/auth.js"></script>
+    </head>
+
+    <body>
+        <div class="center-container">
+            <div class="backdrop">
+                <form id="auth-form" class="auth-form-content">
+                    <h1 id="form-title">Вход в аккаунт</h1>
+                    
+                    <input type="text" name="login" class="custom-input" placeholder="Логин" required>
+                    <input type="password" name="password" class="custom-input" placeholder="Пароль" required>
+                    
+                    <!-- Поле только для регистрации (изначально скрыто) -->
+                    <input type="password" id="confirm-password" class="custom-input register-only" placeholder="Повторите пароль" style="display: none;">
+                    
+                    <button type="submit" id="submit-btn" class="custom-button">Войти</button>
+                    
+                    <h5 class="switch-wrapper">
+                        <span id="switch-text">Нет аккаунта?</span> 
+                        <a href="#" id="toggle-auth" class="glass-link">Создайте новый!</a>
+                    </h5>
+                <p id="message" role="status"></p></form>
+            </div>
+        </div>
+
+    </body>
+</html>
